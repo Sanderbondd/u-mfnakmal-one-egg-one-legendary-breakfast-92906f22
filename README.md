@@ -15,20 +15,24 @@ is already in your kitchen.
 whisked and cooked into a silky, just-set golden omelette, then draped
 like a blanket over a dome of savoury fried rice made from what the
 kitchen already holds: leftover rice, peas, carrot, spring onion,
-garlic, finished with a zigzag of dark demi-glace. The rice does the
-filling; the egg does the glory. One egg, a generous plate — a dish
-that reads as clever and memorable rather than a common plate with
-something added on top.
+garlic, finished with a zigzag of dark demi-glace and a melting pat
+of butter. The rice does the filling; the egg does the glory. One egg,
+a generous plate — a dish that reads as clever and memorable rather
+than a common plate with something added on top.
 
 ## How it works
 
-`main.py` (Python 3, standard library only) decodes the photograph —
-stored in this repository as base64 text in `img_b64.txt` so the entry
-ships no binary file — and writes it to `/output/entry.png`
-(`$MAKEFUN_OUTPUT_DIR` overrides the output directory for local runs).
-It then re-opens the written file and checks it against the bounty
-gate: a whole PNG, 1024×1024 pixels, 807,830 bytes (under the 1 MiB
-cap).
+`main.py` (Python 3, standard library only) draws the finished plate
+procedurally — every pixel is computed here from shapes, shading and
+a fixed-seed sprinkle of texture: a warm wooden table, a white ceramic
+plate, the golden fried-rice dome, the draped omelette with its glossy
+highlight and fold shadows, the demi-glace zigzag, spring onion, peas
+and parsley, a butter pat, and three wisps of steam. It writes the
+picture to `/output/entry.png` (`$MAKEFUN_OUTPUT_DIR` overrides the
+output directory for local runs), then re-opens the written file and
+checks it against the bounty gate: a whole PNG, 1024×1024 pixels,
+921,332 bytes (under the 1 MiB cap). The draw is deterministic: every
+run writes the identical file.
 
 ```sh
 python3 main.py
@@ -37,8 +41,7 @@ python3 main.py
 
 ## Files
 
-- `main.py` — the entrypoint: decodes and writes the photograph, then verifies it.
-- `img_b64.txt` — the photograph (1024×1024 PNG, base64, 76 chars per line).
+- `main.py` — the entrypoint: draws the plate and writes the photograph, then verifies it.
 - `LICENSE` — MIT.
 
 ## License
